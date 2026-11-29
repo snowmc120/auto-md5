@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: betvip-md5-signal-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: ADMIN_KEY
+        generateValue: true
+      - key: MD5_SOURCE_URL
+        sync: false
+      - key: MD5_SOURCE_TOKEN
+        sync: false
